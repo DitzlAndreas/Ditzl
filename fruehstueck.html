@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>50 Frühstücksideen mit Zubereitung</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 30px auto;
+      text-align: center;
+      padding: 0 15px;
+    }
+    button {
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    ul, ol {
+      text-align: left;
+      display: inline-block;
+      margin-top: 0;
+      padding-left: 20px;
+      max-width: 600px;
+    }
+    #zubereitung-container {
+      margin-top: 15px;
+      text-align: left;
+      max-width: 600px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>50 Frühstücksideen mit Zubereitung</h1>
+
+  <div id="fruehstueck-container">
+    <h2 id="titel">Klicke auf den Button für eine Frühstücksidee!</h2>
+
+    <h3>Zutaten:</h3>
+    <ul id="zutaten-liste"></ul>
+
+    <h3>Zubereitung:</h3>
+    <div id="zubereitung-container"></div>
+  </div>
+
+  <button onclick="zeigeFruehstueck()">Frühstücksidee anzeigen</button>
+
+  <script>
+    const fruehstuecke = [
+      {
+        titel: "Avocado-Toast",
+        zutaten: [
+          "1 Scheibe Vollkornbrot",
+          "1 reife Avocado",
+          "Salz & Pfeffer",
+          "Zitronensaft",
+          "Chiliflocken (optional)"
+        ],
+        zubereitung: [
+          "Brot toasten, bis es goldbraun ist.",
+          "Avocado halbieren, entkernen und Fruchtfleisch in einer Schüssel zerdrücken.",
+          "Mit Salz, Pfeffer und etwas Zitronensaft abschmecken.",
+          "Die Avocadomasse auf das getoastete Brot streichen.",
+          "Nach Belieben mit Chiliflocken bestreuen und servieren."
+        ]
+      },
+      {
+        titel: "Joghurt mit Beeren und Nüssen",
+        zutaten: [
+          "150g Naturjoghurt",
+          "Frische Beeren (z.B. Himbeeren, Blaubeeren)",
+          "Eine Handvoll Nüsse",
+          "Honig zum Süßen"
+        ],
+        zubereitung: [
+          "Joghurt in eine Schüssel geben.",
+          "Frische Beeren waschen und hinzufügen.",
+          "Nüsse grob hacken und darüber streuen.",
+          "Nach Belieben mit Honig süßen und vermischen."
+        ]
+      },
+      {
+        titel: "Pancakes mit Ahornsirup",
+        zutaten: [
+          "100g Mehl",
+          "1 Ei",
+          "150ml Milch",
+          "1 TL Backpulver",
+          "Ahornsirup",
+          "Butter zum Braten"
+        ],
+        zubereitung: [
+          "Mehl, Backpulver, Ei und Milch zu einem glatten Teig verrühren.",
+          "Butter in einer Pfanne erhitzen.",
+          "Teig portionsweise in die Pfanne geben und auf beiden Seiten goldbraun backen.",
+          "Mit Ahornsirup servieren."
+        ]
+      },
+      {
+        titel: "Omelett mit Gemüse",
+        zutaten: [
+          "2 Eier",
+          "Paprika",
+          "Tomaten",
+          "Zwiebeln",
+          "Salz & Pfeffer",
+          "Olivenöl"
+        ],
+        zubereitung: [
+          "Paprika, Tomaten und Zwiebeln klein schneiden.",
+          "Eier verquirlen und mit Salz und Pfeffer würzen.",
+          "Olivenöl in einer Pfanne erhitzen.",
+          "Gemüse kurz anbraten, dann die Eiermischung dazugeben.",
+          "Stocken lassen und dann vorsichtig wenden, bis das Omelett fertig ist."
+        ]
+      },
+      {
+        titel: "Müsli mit Milch",
+        zutaten: [
+          "Müsli",
+          "Milch",
+          "Obst nach Wahl"
+        ],
+        zubereitung: [
+          "Müsli in eine Schüssel geben.",
+          "Mit Milch übergießen.",
+          "Frisches Obst kleinschneiden und hinzufügen.",
+          "Gut vermischen und genießen."
+        ]
+      }
+      // Hier kannst du weitere Frühstücksideen mit Zubereitung ergänzen
+    ];
+
+    function zeigeFruehstueck() {
+      const index = Math.floor(Math.random() * fruehstuecke.length);
+      const auswahl = fruehstuecke[index];
+
+      document.getElementById("titel").textContent = auswahl.titel;
+
+      // Zutaten anzeigen
+      const ul = document.getElementById("zutaten-liste");
+      ul.innerHTML = "";
+      auswahl.zutaten.forEach(zutat => {
+        const li = document.createElement("li");
+        li.textContent = zutat;
+        ul.appendChild(li);
+      });
+
+      // Zubereitung anzeigen
+      const zubereitungDiv = document.getElementById("zubereitung-container");
+      zubereitungDiv.innerHTML = "";
+      const ol = document.createElement("ol");
+      auswahl.zubereitung.forEach(schritt => {
+        const li = document.createElement("li");
+        li.textContent = schritt;
+        ol.appendChild(li);
+      });
+      zubereitungDiv.appendChild(ol);
+    }
+  </script>
+
+</body>
+</html>
